@@ -1,2 +1,4 @@
 bca530afa73467fd6c145cbed1fb9536acc3f300e49a9a432f4fec66ffc7a568
 quotes safe
+walk 6df46240ef97350f1fa49f29325001696db4f03fa045e275bfb489f42eba66e0
+voices reader=0.7;narrator=0.8;narratorPitch=-2;message=2;menu=0;keyboard=0;sapiReader=5;sapiNarrator=4;espeak=240;readerEngine=phonon:Russell@1.30

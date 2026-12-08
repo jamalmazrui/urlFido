@@ -26,7 +26,7 @@ Commands in alphabetical order.
 - **OK**, Control+Enter or Enter -- Start the run: Control+Enter from any control, Enter from any but a button.
 - **Open urlFido**, Alt+Control+U -- Open the urlFido dialog from anywhere in Windows, with its desktop shortcut.
 - **Output directory**, Alt+O -- Type the parent directory; each source gets its own folder inside it, named after the page title.
-- **Source paths**, Alt+S -- Type one or more urls, local web pages, or text files listing one url per line, separated by spaces, each in quotes if it has a space.
+- **Source paths**, Alt+S -- Type one or more urls or domains, local web pages or folders of them, or text files listing one url per line, separated by semicolons or new lines, typed as they are, no quotes needed.
 - **Test fetch**, Alt+T -- Report what would be downloaded, without downloading anything.
 - **Use configuration**, Alt+U -- Load the saved settings at startup, and save them when you press OK.
 - **View output directory**, Alt+V -- Open the output directory in File Explorer when the run is done.
@@ -52,7 +52,7 @@ Keys in order of how many are pressed together, then alphabetically.
 - **Alt+I** -- Invisible browser: Run Edge with no visible window.
 - **Alt+M** -- Main profile: Use your own Edge profile, so your sign-ins apply; Edge must be closed.
 - **Alt+O** -- Output directory: Type the parent directory; each source gets its own folder inside it, named after the page title.
-- **Alt+S** -- Source paths: Type one or more urls, local web pages, or text files listing one url per line, separated by spaces, each in quotes if it has a space.
+- **Alt+S** -- Source paths: Type one or more urls or domains, local web pages or folders of them, or text files listing one url per line, separated by semicolons or new lines, typed as they are, no quotes needed.
 - **Alt+T** -- Test fetch: Report what would be downloaded, without downloading anything.
 - **Alt+U** -- Use configuration: Load the saved settings at startup, and save them when you press OK.
 - **Alt+V** -- View output directory: Open the output directory in File Explorer when the run is done.

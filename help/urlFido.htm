@@ -339,10 +339,12 @@ built into current Windows.</p>
 <strong>Alt+Control+Shift+U</strong>, so the two shortcuts no longer
 share a key.</p>
 <p>To take every default without answering any questions, run setup from
-a command prompt with <code>/defaults</code>: urlFido_setup.exe
-/defaults. It does what pressing Enter on every screen would, then
-starts urlFido. Add <code>/verysilent</code> to see no screens at all,
-or <code>/nolaunch</code> to install without starting urlFido.</p>
+a command prompt with <code>/default</code>: urlFido_setup.exe /default.
+Setup starts itself again with no questions, shows only its progress and
+a Results box, then starts urlFido. The switch may be spelled default,
+defaults or d, with a slash, a hyphen or nothing before it, in any case.
+Add <code>/verysilent</code> to see no screens at all, or
+<code>/nolaunch</code> to install without starting urlFido.</p>
 <h2 id="updating">Updating</h2>
 <p>In the dialog, press <strong>F11</strong>. urlFido asks GitHub
 whether a newer version exists. If one does, Yes is the default: press
@@ -441,14 +443,18 @@ Editing Keys</a>.</p>
 <p>It is the one dialog every Homer launch app shows, in rows called
 bands that read left to right. The controls, in tab order:</p>
 <ol type="1">
-<li><strong>Source paths</strong> (Alt+S) — one or more urls, local web
-pages, or url-list text files, separated by spaces. Put double quotes
-around any single item that contains a space. See <a
-href="#source-lists">Source Lists</a>. When empty, the field offers
-<code>acb.org afb.org nfb.org wbu.ngo</code> — the American Council of
-the Blind, the American Foundation for the Blind, the National
-Federation of the Blind, and the World Blind Union — so there is
-something real to run against straight away.</li>
+<li><strong>Source paths</strong> (Alt+S) — one or more urls or domains,
+local web pages or folders of them, or url-list text files. A domain
+such as acb.org is tried as https://, then https://www., then http://.
+Separate several with semicolons, or put one to a line. Type each as it
+is: a path with spaces needs no quotes, though quotes still work. An
+older list separated by spaces still works when every word is a source
+on its own. Start a line with @ to name a text file that lists sources,
+one to a line. See <a href="#source-lists">Source Lists</a>. When empty,
+the field offers <code>acb.org; afb.org; nfb.org; wbu.ngo</code> — the
+American Council of the Blind, the American Foundation for the Blind,
+the National Federation of the Blind, and the World Blind Union — so
+there is something real to run against straight away.</li>
 <li><strong>Browse local source</strong> (Alt+B) — opens a file picker
 for a local HTML page or url-list file, starting where Source paths
 points, or else in Documents.</li>

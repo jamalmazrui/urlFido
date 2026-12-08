@@ -67,7 +67,7 @@ urlFido needs the .NET Framework 4.8, which ships with Windows 10 version 1903 a
 
 If you also use urlCheck: its desktop hotkey is now **Alt+Control+Shift+U**, so the two shortcuts no longer share a key.
 
-To take every default without answering any questions, run setup from a command prompt with `/defaults`: urlFido_setup.exe /defaults. It does what pressing Enter on every screen would, then starts urlFido. Add `/verysilent` to see no screens at all, or `/nolaunch` to install without starting urlFido.
+To take every default without answering any questions, run setup from a command prompt with `/default`: urlFido_setup.exe /default. Setup starts itself again with no questions, shows only its progress and a Results box, then starts urlFido. The switch may be spelled default, defaults or d, with a slash, a hyphen or nothing before it, in any case. Add `/verysilent` to see no screens at all, or `/nolaunch` to install without starting urlFido.
 
 ## Updating
 
@@ -153,7 +153,7 @@ The dialog is reached by launching urlFido with no arguments from a GUI shell (d
 
 It is the one dialog every Homer launch app shows, in rows called bands that read left to right. The controls, in tab order:
 
-1. **Source paths** (Alt+S) — one or more urls, local web pages, or url-list text files, separated by spaces. Put double quotes around any single item that contains a space. See [Source Lists](#source-lists). When empty, the field offers `acb.org afb.org nfb.org wbu.ngo` — the American Council of the Blind, the American Foundation for the Blind, the National Federation of the Blind, and the World Blind Union — so there is something real to run against straight away.
+1. **Source paths** (Alt+S) — one or more urls or domains, local web pages or folders of them, or url-list text files. A domain such as acb.org is tried as https://, then https://www., then http://. Separate several with semicolons, or put one to a line. Type each as it is: a path with spaces needs no quotes, though quotes still work. An older list separated by spaces still works when every word is a source on its own. Start a line with @ to name a text file that lists sources, one to a line. See [Source Lists](#source-lists). When empty, the field offers `acb.org; afb.org; nfb.org; wbu.ngo` — the American Council of the Blind, the American Foundation for the Blind, the National Federation of the Blind, and the World Blind Union — so there is something real to run against straight away.
 2. **Browse local source** (Alt+B) — opens a file picker for a local HTML page or url-list file, starting where Source paths points, or else in Documents.
 3. **File extensions** (Alt+E) — what to download, separated by commas or spaces. See [Extensions and Wildcards](#extensions-and-wildcards). The default is `docx pdf zip`.
 4. **Test fetch** (Alt+T) — reports what would be downloaded, without downloading anything, and leaves the dialog open.

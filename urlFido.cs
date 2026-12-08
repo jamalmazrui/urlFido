@@ -130,7 +130,7 @@ static class program {
     // having. Note wbu.ngo, not wbu.org — the World Blind Union is on the
     // .ngo top-level domain.
     public const string sDefaultSources =
-        "acb.org afb.org nfb.org wbu.ngo";
+        "acb.org; afb.org; nfb.org; wbu.ngo";
     public const string sLogFileName = "urlFido.log";
     public const string sProgramName = "urlFido";
     // From version.txt, through the Version.cs the build writes on every
@@ -231,7 +231,7 @@ static class program {
                 logger.info("Console window hidden: launched from the GUI.");
             }
 
-            string sSource = string.Join(" ", lFileArgs.Select(quoteIfNeeded));
+            string sSource = Homer.Sources.join(lFileArgs);
             string sExt = sExtensions;
             string sOut = sOutputDir;
             bool bF = bForce, bV = bViewOutput;
@@ -367,19 +367,15 @@ static class program {
     // Split a source field the way extCheck does: whitespace-separated,
     // honoring double quotes around items containing spaces.
     public static IEnumerable<string> splitSourceField(string sField) {
-        var l = new List<string>();
-        if (string.IsNullOrWhiteSpace(sField)) return l;
-        var m = Regex.Matches(sField, "\"([^\"]*)\"|(\\S+)");
-        foreach (Match o in m) {
-            string s = o.Groups[1].Success ? o.Groups[1].Value : o.Groups[2].Value;
-            if (!string.IsNullOrWhiteSpace(s)) l.Add(s);
+        // THE KIT'S RULES (kit 1.422.0, 8 December 2026): sources separated by new lines or semicolons, typed verbatim
+        // with no quotes needed, an older space-separated box still read, each @list replaced by its lines. Homer's
+        // Sources class in Paths.cs holds them for every launch app.
+        return Homer.Sources.items(sField);
         }
-        return l;
-    }
 
     static List<KeyValuePair<string, string>> buildParamList(List<string> lFileArgs) {
         var l = new List<KeyValuePair<string, string>>();
-        l.Add(new KeyValuePair<string, string>("Sources", string.Join(" ", lFileArgs)));
+        l.Add(new KeyValuePair<string, string>("Sources", Homer.Sources.join(lFileArgs)));
         l.Add(new KeyValuePair<string, string>("Extensions", sExtensions));
         l.Add(new KeyValuePair<string, string>("Output directory", sOutputDir));
         l.Add(new KeyValuePair<string, string>("Authenticate", bAuthenticate ? "yes" : "no"));
@@ -598,6 +594,18 @@ static class urlHelper {
             bool bLooksLikePath = sArg.IndexOf(":\\") > 0 || sArg.StartsWith("\\\\") ||
                 sArg.StartsWith(".") || sArg.IndexOf(Path.DirectorySeparatorChar) >= 0;
 
+            // A FOLDER OR PATTERN (kit 1.422.0): a folder stands for the web pages in it, as if \*.htm* followed, and a
+            // pattern for its matches, each read as a file named alone would be -- a page fetched, any other file a list.
+            string sKind = Homer.Sources.kindOf(sArg);
+            if (sKind == Homer.Sources.Folder || sKind == Homer.Sources.Pattern) {
+                var lFiles = Homer.Sources.expandFiles(sArg);
+                if (sKind == Homer.Sources.Folder)
+                    lFiles = lFiles.Where(f => Regex.IsMatch(f, @"\.(htm|html|xhtml)$", RegexOptions.IgnoreCase)).ToList();
+                if (lFiles.Count == 0) program.notify("No files in " + sArg);
+                l.AddRange(expandSources(lFiles));
+                continue;
+            }
+
             if (File.Exists(sArg)) {
                 string sExt = Path.GetExtension(sArg).ToLowerInvariant();
                 if (sExt == ".htm" || sExt == ".html" || sExt == ".xhtml") {
@@ -666,20 +674,16 @@ static class urlHelper {
         return l;
     }
 
-    // Accept bare domains ("example.com") by assuming https.
+    // A url as it should be fetched (kit 1.422.0, 8 December 2026): a bare domain given https://, a domain that moved
+    // mended with a note (wbu.org, saved by older versions, is wbu.ngo now), by the kit's Sources rules shared by every
+    // launch app. An abbreviation that does not answer is tried as https://www. and then http://.
     public static string normalize(string sInput) {
         string s = (sInput ?? "").Trim();
         if (s.Length == 0) return "";
-        if (s.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
-            s.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
-            s.StartsWith("file://", StringComparison.OrdinalIgnoreCase)) {
-            return s;
-        }
-        if (Regex.IsMatch(s, @"^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}(:[0-9]+)?(/\S*)?$") ||
-            Regex.IsMatch(s, @"^(\d{1,3}\.){3}\d{1,3}(:\d+)?(/\S*)?$")) {
-            return "https://" + s;
-        }
-        return "";
+        string sNote = Homer.Sources.movedNote(s);
+        if (sNote != "") program.notify(sNote);
+        if (Homer.Sources.normalizeUrl(s) == "") return "";
+        return Homer.Sources.reachableUrl(s);
     }
 
     // Approximate registrable domain: last two labels, or three when the
@@ -2701,8 +2705,8 @@ public static class guiDialog {
                     "HTML pages (*.htm;*.html)|*.htm;*.html|" +
                     "Text files (*.txt)|*.txt|All files (*.*)|*.*";
                 TextBox tbSource = oLaunch.addSourceBand(sSource,
-                    "One or more urls, local web pages, or text files listing one url per line, " +
-                    "separated by spaces. Put double quotes around any item containing a space.",
+                    "One or more urls or domains such as acb.org, local web pages or folders of them, or text files listing one url per line, " +
+                    "separated by semicolons or new lines, typed as they are, no quotes needed.",
                     "");
 
                 // urlFido's own choices: what to fetch, then how the browser runs.

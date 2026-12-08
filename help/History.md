@@ -5,6 +5,11 @@ author: "Jamal Mazrui"
 
 # urlFido History
 
+## 8 December 2026 -- Every default with one switch, and the version said at launch
+
+- **Setup takes /defaults.** Run urlFido_setup.exe /defaults and it does what pressing Enter on every screen would: it installs, runs each finish-page box that is ticked by default, launches urlFido and logs the Results box. Add /verysilent to see no screens at all, or /nolaunch to install without starting urlFido.
+- **urlFido says whether it is the latest version.** A few seconds after it opens, it says "F11 to elevate" when a newer release is on the web, and "Latest version" when it is the newest. Offline, it says nothing. The build now needs HomerDev 1.420.0, which has both.
+
 ## 22 November 2026 -- Every box decided before the last page
 
 - **The installer checks what is installed before its last page,** in alphabetical order, while the progress bar still shows, so each box already says Install, Update or Reinstall when the page appears.

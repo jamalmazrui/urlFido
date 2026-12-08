@@ -170,12 +170,10 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\exec\{#AppExeName}"; Paramete
 FileName: "{cmd}"; \
   Parameters: "/c md ""{localappdata}\{#AppName}\logs"" 2>nul & echo launch > ""{localappdata}\{#AppName}\logs\{#AppName}_launch.flag"""; \
   Description: "Launch {#AppName} (desktop hotkey {#HotKeyDisplay})"; \
-  Flags: postinstall skipifsilent runhidden runasoriginaluser
-
+  Flags: postinstall runhidden runasoriginaluser; Check: homerLaunchWanted
 FileName: "{app}\help\{#AppName}.htm"; \
   Description: "Open the user guide"; \
-  Flags: postinstall shellexec nowait skipifsilent skipifdoesntexist runasoriginaluser unchecked
-
+  Flags: postinstall shellexec nowait skipifdoesntexist runasoriginaluser unchecked; Check: homerFinishRuns
 [UninstallDelete]
 ; ONLY WHAT urlFido MADE FOR ITSELF: its logs and the NVDA controller client
 ; it extracted. Its saved settings, configs\urlFido.inix, stay, as they
@@ -220,6 +218,9 @@ end;
 //  again at the end it would find this very install and call it a reinstall.
 function InitializeSetup(): Boolean;
 begin
+  //  setup.exe /defaults: every default taken, as Enter on every screen would (HomerComponents.iss, kit 1.85.0);
+  //  /verysilent /defaults takes them with no screens at all. Added 8 December 2026.
+  if homerStartForDefaults() then begin Result := False; exit; end;
   sPriorVersion := priorVersion();
   Result := True;
 end;

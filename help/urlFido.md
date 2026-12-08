@@ -67,6 +67,8 @@ urlFido needs the .NET Framework 4.8, which ships with Windows 10 version 1903 a
 
 If you also use urlCheck: its desktop hotkey is now **Alt+Control+Shift+U**, so the two shortcuts no longer share a key.
 
+To take every default without answering any questions, run setup from a command prompt with `/defaults`: urlFido_setup.exe /defaults. It does what pressing Enter on every screen would, then starts urlFido. Add `/verysilent` to see no screens at all, or `/nolaunch` to install without starting urlFido.
+
 ## Updating
 
 In the dialog, press **F11**. urlFido asks GitHub whether a newer version exists. If one does, Yes is the default: press Enter and the new setup program is downloaded and started. If you already have the newest version, No is the default. If the check fails (for example, with no internet connection), a message says so. The Help box (F1) ends with the same version check.
